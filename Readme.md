@@ -2,7 +2,7 @@
 
 inject migrations from somewhere like this
 
-    migrations.MigrationInterfaces = append(migrations.MigrationInterfaces, &gormigrate.Migration{
+    migrations.AddMigration("mysql", &gormigrate.Migration{
 		ID: "20250817200300_create_auth",
 		Migrate: func(tx *gorm.DB) error {
 			type Auth struct {
@@ -25,7 +25,7 @@ inject migrations from somewhere like this
 
 then run migrations
 
-    migrations.Migrate(dbInstance)
+    migrations.Migrate()
 
 
 it will use ID fields for sorting then it will migrate to your database
